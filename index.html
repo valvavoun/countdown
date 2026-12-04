@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supercross · Compte à rebours</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="lueur" id="lueur"></div>
+<div class="voile"></div>
+
+<div class="page">
+  <div class="barre">
+    <div class="marque"><i></i><span id="saison"></span></div>
+    <div class="manche" id="manche"></div>
+  </div>
+  <div class="progres" id="progres" aria-hidden="true"></div>
+
+  <div class="haut">
+    <section class="hero">
+      <p class="lieu"><span id="lieu"></span><span class="badges" id="badges"></span></p>
+      <h1 id="titre"></h1>
+    </section>
+    <div>
+      <div class="compteur" id="compteur" role="timer" aria-live="off">
+        <div class="case"><div class="chiffre" id="j">0</div><div class="unite" id="u-j"></div></div>
+        <div class="case"><div class="chiffre" id="h">00</div><div class="unite" id="u-h"></div></div>
+        <div class="case"><div class="chiffre" id="m">00</div><div class="unite" id="u-m"></div></div>
+        <div class="case"><div class="chiffre" id="s">00</div><div class="unite" id="u-s"></div></div>
+      </div>
+      <div class="fini" id="fini" hidden></div>
+    </div>
+  </div>
+
+  <div class="fuseaux">
+    <div class="fuseau">
+      <h2><span id="h-moi"></span> <small id="tz-moi"></small></h2>
+      <div class="ligne"><b class="t-now"></b><span id="now-moi"></span></div>
+      <div class="ligne"><b class="t-start"></b><span id="cible-moi"></span></div>
+    </div>
+    <div class="fuseau">
+      <h2><span id="h-lieu"></span> <small id="tz-lieu"></small></h2>
+      <div class="ligne"><b class="t-now"></b><span id="now-lieu"></span></div>
+      <div class="ligne"><b class="t-start"></b><span id="cible-lieu"></span></div>
+    </div>
+    <div class="suite" id="suite" hidden></div>
+  </div>
+
+  <section class="carrousel" id="carrousel" hidden>
+    <div class="car-tete"><div class="car-titre"><i></i><span id="car-nom"></span></div><div class="pas" id="pas"></div></div>
+    <div class="panneaux" id="panneaux"></div>
+  </section>
+</div>
+
+<script src="script.js" defer></script>
+<script data-goatcounter="https://valvavoun.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

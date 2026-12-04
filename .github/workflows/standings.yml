@@ -1,0 +1,43 @@
+name: Mise à jour des classements
+
+# Le robot se réveille toutes les heures. À chaque réveil il relit le CALENDRIER officiel (schedule.json : une seule page ;
+# commit seulement si une date, une heure ou un lieu a changé, ou tous les 21 jours comme « signe de vie » : GitHub arrête
+# les robots d'un dépôt public après 60 jours sans activité). Il ne lit les CLASSEMENTS officiels que 5 h après le départ
+# d'une course, puis toutes les heures jusqu'à ce que les points aient changé. Il va aussi chercher le drapeau de chaque
+# nouveau pilote affiché. Tout vient de supermotocross.com.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:            # bouton « Run workflow » : lancement à la main
+    inputs:
+      forcer:
+        description: "Tout relever maintenant (classements + drapeaux, ignore le calendrier)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: standings
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire le calendrier, les classements et les drapeaux officiels
+        env:
+          FORCE: ${{ inputs.forcer && '1' || '' }}
+        run: python3 scripts/update_standings.py
+      - name: Enregistrer si changement
+        run: |
+          if [ -n "$(git status --porcelain standings.json schedule.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add standings.json schedule.json
+            git commit -m "Calendrier / classements mis à jour"
+            git pull --rebase --autostash
+            git push
+          fi
