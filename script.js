@@ -86,8 +86,10 @@ function appliquer(i) {
   el("titre").textContent = m.titre;
   const jour = new Intl.DateTimeFormat(LOC, { timeZone: m.tz, day: "numeric", month: "long" }).format(CIBLE);
   el("lieu").textContent = m.ville ? `${jour} · ${m.ville} · ${m.stade}` : `${jour} · ${T.tba}`;
-  const CAT = { w: "250SX West", e: "250SX East", s: "250SX East/West Showdown" };
-  el("badges").innerHTML = (m.cat ? `<span class="badge cat">${CAT[m.cat]}</span>` : "") + (m.tc ? '<span class="badge tc">Triple Crown</span>' : "");
+  const CAT = { w: "250SX West", e: "250SX East" };
+  const BADGE_TC = '<span class="badge tc">Triple Crown</span>', BADGE_SD = '<span class="badge sd">Showdown</span>';
+  const estSD = x => x.sd || x.cat === "s";   // Showdown = West + East réunis sur la même course
+  el("badges").innerHTML = (CAT[m.cat] ? `<span class="badge cat">${CAT[m.cat]}</span>` : "") + (estSD(m) ? BADGE_SD : "") + (m.tc ? BADGE_TC : "");
   // barre de progression
   const prog = el("progres");
   prog.style.gridTemplateColumns = `repeat(${serie.length}, 1fr)`;
@@ -98,7 +100,7 @@ function appliquer(i) {
   suite.innerHTML = prochaines.length ? `<span>${T.suite}</span>` + prochaines.map((n, k) => {
     const d = new Intl.DateTimeFormat(LOC, { timeZone: n.tz, day: "numeric", month: "short" }).format(n.debut);
     const num = dansSerie(n).indexOf(n) + 1;
-    return `<div class="puce"><b>${n.serie !== m.serie ? ABR[n.serie] + " " + num : num}</b>${esc(n.titre)}<em>${d}</em>${n.tc ? '<span class="badge tc">Triple Crown</span>' : ""}</div>`;
+    return `<div class="puce"><b>${n.serie !== m.serie ? ABR[n.serie] + " " + num : num}</b>${esc(n.titre)}<em>${d}</em>${(estSD(n) ? BADGE_SD : "") + (n.tc ? BADGE_TC : "")}</div>`;
   }).join("") : "";
   el("h-lieu").textContent = m.ici || T.tba;
   el("tz-lieu").textContent = m.ici ? T.ici : nomFuseau(m.tz);

@@ -236,13 +236,17 @@ def lire_plan_html(page):
             serie = "sx"
         else:
             serie = "mx"
-        cat = ""
+        cat, sd = "", False
         if serie == "sx":
-            if "SHOWDOWN" in classes:
+            a_w = bool(re.search(r"250\s*SX\s*W\b", classes))
+            a_e = bool(re.search(r"250\s*SX\s*E\b", classes))
+            # Showdown : mentionné par le site, ou West et East réunis sur la même course
+            sd = "SHOWDOWN" in classes or (a_w and a_e)
+            if sd:
                 cat = "s"
-            elif re.search(r"250\s*SX\s*W\b", classes):
+            elif a_w:
                 cat = "w"
-            elif re.search(r"250\s*SX\s*E\b", classes):
+            elif a_e:
                 cat = "e"
 
         # heure de départ : 1) heure locale affichée sur la course (Supercross), 2) heure ET de la diffusion (Pro Motocross),
@@ -268,7 +272,7 @@ def lire_plan_html(page):
         debut = dt.datetime(date.year, date.month, date.day, hh, mm, tzinfo=ZoneInfo(zone)).astimezone(UTC)
         manches.append({
             "id": ident, "label": label, "serie": serie, "saison": date.year, "cat": cat,
-            "tc": "TRIPLE CROWN" in classes, "ville": ville, "stade": stade, "tz": tz,
+            "tc": "TRIPLE CROWN" in classes, "sd": sd, "ville": ville, "stade": stade, "tz": tz,
             "ici": ville.split(",")[0].strip(), "debut": debut.strftime("%Y-%m-%dT%H:%M:%SZ"), "hf": hf,
         })
     # titres : Supercross = ville (+ numéro si la ville revient), Pro Motocross = nom du circuit, finales = leur nom officiel

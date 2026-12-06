@@ -77,7 +77,15 @@ body { background: var(--noir); color: var(--blanc); font-family: "Segoe UI", sy
 @supports (text-box: trim-both cap alphabetic) {
   .badge { text-box: trim-both cap alphabetic; padding: .5em calc(.95em - .14em) .5em .95em; }
 }
-.badge.tc { background: var(--rouge); color: #fff; }
+/* lisibilité : rouge un peu plus sombre (meilleur contraste avec le blanc) + léger contour sombre autour des lettres */
+.badge.tc, .badge.sd { font-weight: 800; }
+.badge.tc {
+  background: #d9170b; color: #fff;
+  -webkit-text-stroke: .5px rgba(0,0,0,.6); paint-order: stroke fill;
+  text-shadow: 0 1px 1px rgba(0,0,0,.45);
+}
+/* Showdown : jaune vif + texte noir, très lisible et distinct du rouge Triple Crown */
+.badge.sd { background: #ffc20e; color: #0b0b0b; }
 .badge.cat { background: rgba(255,255,255,.16); color: #fff; }
 h1 {
   font-family: var(--condense); font-stretch: 75%; font-weight: 800;
@@ -142,6 +150,7 @@ h1 {
 .puce b { color: var(--rouge); }
 .puce em { font-style: normal; color: var(--gris); font-weight: 600; }
 .puce .badge { font-size: .62rem; letter-spacing: .1em; padding: .42em calc(.8em - .1em) .34em .8em; margin-left: auto; }
+.puce .badge + .badge { margin-left: 6px; }
 @supports (text-box: trim-both cap alphabetic) {
   .puce .badge { padding: .5em calc(.8em - .1em) .5em .8em; }
 }
