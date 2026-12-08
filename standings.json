@@ -1,0 +1,418 @@
+{
+ "season": 2026,
+ "classes": {
+  "sx450": [
+   {
+    "pos": 1,
+    "num": 94,
+    "name": "Ken Roczen",
+    "brand": "Suzuki",
+    "points": 349
+   },
+   {
+    "pos": 2,
+    "num": 96,
+    "name": "Hunter Lawrence",
+    "brand": "Honda",
+    "points": 346
+   },
+   {
+    "pos": 3,
+    "num": 1,
+    "name": "Cooper Webb",
+    "brand": "Yamaha",
+    "points": 315
+   },
+   {
+    "pos": 4,
+    "num": 3,
+    "name": "Eli Tomac",
+    "brand": "KTM",
+    "points": 275
+   },
+   {
+    "pos": 5,
+    "num": 32,
+    "name": "Justin Cooper",
+    "brand": "Yamaha",
+    "points": 273
+   }
+  ],
+  "sx250w": [
+   {
+    "pos": 1,
+    "num": 1,
+    "name": "Haiden Deegan",
+    "brand": "Yamaha",
+    "points": 233
+   },
+   {
+    "pos": 2,
+    "num": 47,
+    "name": "Levi Kitchen",
+    "brand": "Kawasaki",
+    "points": 177
+   },
+   {
+    "pos": 3,
+    "num": 61,
+    "name": "Max Anstie",
+    "brand": "Yamaha",
+    "points": 168
+   },
+   {
+    "pos": 4,
+    "num": 34,
+    "name": "Ryder DiFrancesco",
+    "brand": "Husqvarna",
+    "points": 164
+   },
+   {
+    "pos": 5,
+    "num": 19,
+    "name": "Max Vohland",
+    "brand": "Yamaha",
+    "points": 146
+   }
+  ],
+  "sx250e": [
+   {
+    "pos": 1,
+    "num": 37,
+    "name": "Cole Davies",
+    "brand": "Yamaha",
+    "points": 231
+   },
+   {
+    "pos": 2,
+    "num": 10,
+    "name": "Seth Hammaker",
+    "brand": "Kawasaki",
+    "points": 180
+   },
+   {
+    "pos": 3,
+    "num": 58,
+    "name": "Daxton Bennick",
+    "brand": "Husqvarna",
+    "points": 160
+   },
+   {
+    "pos": 4,
+    "num": 22,
+    "name": "Coty Schock",
+    "brand": "Yamaha",
+    "points": 140
+   },
+   {
+    "pos": 5,
+    "num": 25,
+    "name": "Nate Thrasher",
+    "brand": "Yamaha",
+    "points": 137
+   }
+  ],
+  "mx450": [
+   {
+    "pos": 1,
+    "num": 96,
+    "name": "Hunter Lawrence",
+    "brand": "Honda",
+    "points": 474
+   },
+   {
+    "pos": 2,
+    "num": 1,
+    "name": "Jett Lawrence",
+    "brand": "Honda",
+    "points": 472
+   },
+   {
+    "pos": 3,
+    "num": 38,
+    "name": "Haiden Deegan",
+    "brand": "Yamaha",
+    "points": 404
+   },
+   {
+    "pos": 4,
+    "num": 26,
+    "name": "Jorge Prado",
+    "brand": "KTM",
+    "points": 401
+   },
+   {
+    "pos": 5,
+    "num": 24,
+    "name": "R.J. Hampshire",
+    "brand": "Husqvarna",
+    "points": 346
+   }
+  ],
+  "mx250": [
+   {
+    "pos": 1,
+    "num": 37,
+    "name": "Cole Davies",
+    "brand": "Yamaha",
+    "points": 407
+   },
+   {
+    "pos": 2,
+    "num": 13,
+    "name": "Julien Beaumer",
+    "brand": "KTM",
+    "points": 369
+   },
+   {
+    "pos": 3,
+    "num": 47,
+    "name": "Levi Kitchen",
+    "brand": "Kawasaki",
+    "points": 364
+   },
+   {
+    "pos": 4,
+    "num": 29,
+    "name": "Chance Hymas",
+    "brand": "Honda",
+    "points": 364
+   },
+   {
+    "pos": 5,
+    "num": 34,
+    "name": "Ryder DiFrancesco",
+    "brand": "Husqvarna",
+    "points": 326
+   }
+  ],
+  "smx450": [
+   {
+    "pos": 1,
+    "num": 96,
+    "name": "Hunter Lawrence",
+    "brand": "Honda",
+    "points": 820
+   },
+   {
+    "pos": 2,
+    "num": 26,
+    "name": "Jorge Prado",
+    "brand": "KTM",
+    "points": 590
+   },
+   {
+    "pos": 3,
+    "num": 2,
+    "name": "Cooper Webb",
+    "brand": "Yamaha",
+    "points": 579
+   },
+   {
+    "pos": 4,
+    "num": 1,
+    "name": "Jett Lawrence",
+    "brand": "Honda",
+    "points": 472
+   },
+   {
+    "pos": 5,
+    "num": 14,
+    "name": "Dylan Ferrandis",
+    "brand": "Ducati",
+    "points": 445
+   }
+  ],
+  "smx250": [
+   {
+    "pos": 1,
+    "num": 37,
+    "name": "Cole Davies",
+    "brand": "Yamaha",
+    "points": 638
+   },
+   {
+    "pos": 2,
+    "num": 47,
+    "name": "Levi Kitchen",
+    "brand": "Kawasaki",
+    "points": 541
+   },
+   {
+    "pos": 3,
+    "num": 34,
+    "name": "Ryder DiFrancesco",
+    "brand": "Husqvarna",
+    "points": 490
+   },
+   {
+    "pos": 4,
+    "num": 29,
+    "name": "Chance Hymas",
+    "brand": "Honda",
+    "points": 402
+   },
+   {
+    "pos": 5,
+    "num": 13,
+    "name": "Julien Beaumer",
+    "brand": "KTM",
+    "points": 369
+   }
+  ]
+ },
+ "rounds": {},
+ "riders": {
+  "chancehymas": {
+   "name": "Chance Hymas",
+   "flag": "us",
+   "home": "",
+   "source": "officiel",
+   "verifie": "2026-12-08"
+  },
+  "coledavies": {
+   "name": "Cole Davies",
+   "flag": "au",
+   "home": "",
+   "source": "officiel",
+   "verifie": "2026-12-08"
+  },
+  "cooperwebb": {
+   "name": "Cooper Webb",
+   "flag": "us",
+   "home": "",
+   "source": "officiel",
+   "verifie": "2026-12-08"
+  },
+  "cotyschock": {
+   "name": "Coty Schock",
+   "flag": "us",
+   "home": "",
+   "source": "manuel",
+   "verifie": "2026-12-08",
+   "raison": "aucune fiche officielle à ce nom (404 et absent de la liste /riders/) ; pays saisi à la main dans le robot"
+  },
+  "daxtonbennick": {
+   "name": "Daxton Bennick",
+   "flag": "us",
+   "home": "",
+   "source": "officiel",
+   "verifie": "2026-12-08"
+  },
+  "dylanferrandis": {
+   "name": "Dylan Ferrandis",
+   "flag": "fr",
+   "home": "",
+   "source": "officiel",
+   "verifie": "2026-12-08"
+  },
+  "elitomac": {
+   "name": "Eli Tomac",
+   "flag": "us",
+   "home": "",
+   "source": "officiel",
+   "verifie": "2026-12-08"
+  },
+  "haidendeegan": {
+   "name": "Haiden Deegan",
+   "flag": "us",
+   "home": "",
+   "source": "officiel",
+   "verifie": "2026-12-08"
+  },
+  "hunterlawrence": {
+   "name": "Hunter Lawrence",
+   "flag": "au",
+   "home": "",
+   "source": "officiel",
+   "verifie": "2026-12-08"
+  },
+  "jettlawrence": {
+   "name": "Jett Lawrence",
+   "flag": "au",
+   "home": "",
+   "source": "officiel",
+   "verifie": "2026-12-08"
+  },
+  "jorgeprado": {
+   "name": "Jorge Prado",
+   "flag": "es",
+   "home": "",
+   "source": "officiel",
+   "verifie": "2026-12-08"
+  },
+  "julienbeaumer": {
+   "name": "Julien Beaumer",
+   "flag": "us",
+   "home": "",
+   "source": "officiel",
+   "verifie": "2026-12-08"
+  },
+  "justincooper": {
+   "name": "Justin Cooper",
+   "flag": "us",
+   "home": "",
+   "source": "officiel",
+   "verifie": "2026-12-08"
+  },
+  "kenroczen": {
+   "name": "Ken Roczen",
+   "flag": "us",
+   "home": "",
+   "source": "officiel",
+   "verifie": "2026-12-08"
+  },
+  "levikitchen": {
+   "name": "Levi Kitchen",
+   "flag": "us",
+   "home": "",
+   "source": "officiel",
+   "verifie": "2026-12-08"
+  },
+  "maxanstie": {
+   "name": "Max Anstie",
+   "flag": "us",
+   "home": "",
+   "source": "officiel",
+   "verifie": "2026-12-08"
+  },
+  "maxvohland": {
+   "name": "Max Vohland",
+   "flag": "us",
+   "home": "",
+   "source": "manuel",
+   "verifie": "2026-12-08",
+   "raison": "aucune fiche officielle à ce nom (404 et absent de la liste /riders/) ; pays saisi à la main dans le robot"
+  },
+  "natethrasher": {
+   "name": "Nate Thrasher",
+   "flag": "us",
+   "home": "",
+   "source": "officiel",
+   "verifie": "2026-12-08"
+  },
+  "rjhampshire": {
+   "name": "R.J. Hampshire",
+   "flag": "us",
+   "home": "",
+   "source": "officiel",
+   "verifie": "2026-12-08"
+  },
+  "ryderdifrancesco": {
+   "name": "Ryder DiFrancesco",
+   "flag": "us",
+   "home": "",
+   "source": "officiel",
+   "verifie": "2026-12-08"
+  },
+  "sethhammaker": {
+   "name": "Seth Hammaker",
+   "flag": "us",
+   "home": "",
+   "source": "officiel",
+   "verifie": "2026-12-08"
+  }
+ },
+ "updated": "2026-12-08T14:43:28Z",
+ "source": "https://www.supermotocross.com/points-championship/"
+}
