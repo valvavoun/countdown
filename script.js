@@ -175,7 +175,9 @@ const serieFinie = id => {
 const ordreGroupes = () => serieFinie("mx") ? ["smx", "sx", "mx"] : serieFinie("sx") ? ["mx", "sx", "smx"] : ["sx", "mx", "smx"];
 const PAS = 7000; // durée de chaque position (1er, 2e... 5e)
 
-const pays = (data, nom) => { const f = data.riders && data.riders[nom]; return f && f.flag ? { flag: f.flag, home: f.home || "" } : {}; };
+// clé stable du pilote (sans accents, espaces ni ponctuation) : « R.J. Hampshire » = « RJ Hampshire »
+const clePilote = nom => String(nom).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const pays = (data, nom) => { const R = data.riders || {}, f = R[clePilote(nom)] || R[nom]; return f && f.flag ? { flag: f.flag, home: f.home || "" } : {}; };
 const REGIONS = (() => { try { return new Intl.DisplayNames([LOC], { type: "region" }); } catch { return null; } })();
 function lireGroupes(data) {
   if (!data || !data.classes) return [];

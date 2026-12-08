@@ -383,40 +383,67 @@ def lire_fiche(html):
     return {"flag": m.group(1).lower(), "home": ville}
 
 
+# Filet de sécurité : pays saisi À LA MAIN, utilisé seulement si la fiche officielle n'a pas de drapeau (ou n'existe pas).
+# Clé = nom du pilote sans accents, sans espaces ni ponctuation, en minuscules. Dès que le site publie un drapeau, il reprend le dessus.
+PAYS_MANUEL = {
+    "cotyschock": "us",
+    "maxvohland": "us",
+}
+
+
+def cle_pilote(nom):
+    """Identifiant stable d'un pilote : « R.J. Hampshire » et « RJ Hampshire » donnent la même clé."""
+    s = unicodedata.normalize("NFKD", nom).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
 def completer_pilotes(etat, forcer, maintenant):
-    """Récupère le drapeau des pilotes affichés (une seule fois par pilote, puis re-vérifié de temps en temps)."""
-    pil = etat.setdefault("riders", {})
+    """Associe un drapeau à chaque pilote affiché. Chaque entrée dit d'où vient le drapeau (source) et, s'il manque, pourquoi (raison)."""
+    # reprise des anciennes données (clé = nom) vers la clé stable
+    pil = {}
+    for k, v in (etat.get("riders") or {}).items():
+        if isinstance(v, dict):
+            v = dict(v)
+            v.setdefault("name", k)
+            if "source" not in v and v.get("flag"):
+                v["source"] = "officiel"
+            pil[cle_pilote(v["name"])] = v
+    etat["riders"] = pil
     noms = sorted({r["name"] for top in etat["classes"].values() for r in top})
     aujourdhui = maintenant.date()
 
     def a_revoir(nom):
-        e = pil.get(nom)
-        if forcer or not e:
+        e = pil.get(cle_pilote(nom))
+        if forcer or not e or "source" not in e:
             return True
         try:
             age = (aujourdhui - dt.date.fromisoformat(e.get("verifie", "2000-01-01"))).days
         except ValueError:
             return True
-        return age >= (90 if e.get("flag") else 7)
+        return age >= (90 if e.get("source") == "officiel" else 7)
 
     a_faire = [n for n in noms if a_revoir(n)][:40]
-    if not a_faire:
-        return
-    print(f"Drapeaux : {len(a_faire)} pilote(s) à lire sur le site officiel")
+    if a_faire:
+        print(f"Drapeaux : {len(a_faire)} pilote(s) à lire sur le site officiel")
     index = None
     for nom in a_faire:
-        fiche, fini = None, False
+        fiche, fini, raison = None, False, ""
         try:
             fiche = lire_fiche(telecharger(f"{URL_PILOTES}{slug(nom)}/"))
             fini = True
+            if not fiche:
+                raison = "fiche officielle trouvée mais sans drapeau"
         except urllib.error.HTTPError as e:
             if e.code == 404:                       # fiche introuvable avec ce nom : on regarde la liste officielle
                 try:
                     if index is None:
                         index = {re.sub(r"[^a-z0-9]", "", s): s for s in re.findall(r"/riders/([a-z0-9-]+)/", telecharger(URL_PILOTES))}
-                    vrai = index.get(re.sub(r"[^a-z0-9]", "", nom.lower()))
+                    vrai = index.get(cle_pilote(nom))
                     if vrai:
                         fiche = lire_fiche(telecharger(f"{URL_PILOTES}{vrai}/"))
+                        raison = "" if fiche else "fiche officielle trouvée mais sans drapeau"
+                    else:
+                        raison = "aucune fiche officielle à ce nom (404 et absent de la liste /riders/)"
                     fini = True
                 except Exception as e2:
                     print(f"   ERR {nom}: {e2}")
@@ -425,10 +452,21 @@ def completer_pilotes(etat, forcer, maintenant):
         except Exception as e:
             print(f"   ERR {nom}: {e}")
         if not fini:
-            continue                                # réessai à la prochaine exécution
-        pil[nom] = {"flag": (fiche or {}).get("flag", ""), "home": (fiche or {}).get("home", ""),
-                    "verifie": aujourdhui.isoformat()}
-        print(f"   {'OK ' if fiche else '-- '} {nom}: {pil[nom]['flag'] or 'pas de drapeau'} {pil[nom]['home']}")
+            continue                                # panne passagère : réessai à la prochaine exécution
+        flag, home, source = (fiche or {}).get("flag", ""), (fiche or {}).get("home", ""), "officiel"
+        if not flag:
+            flag = PAYS_MANUEL.get(cle_pilote(nom), "")
+            source = "manuel" if flag else "aucune"
+        entree = {"name": nom, "flag": flag, "home": home, "source": source, "verifie": aujourdhui.isoformat()}
+        if source != "officiel":
+            entree["raison"] = raison + (" ; pays saisi à la main dans le robot" if source == "manuel" else "")
+        pil[cle_pilote(nom)] = entree
+        print(f"   {'OK ' if source == 'officiel' else '-- '} {nom}: {flag or 'PAS DE DRAPEAU'} {home} {entree.get('raison', '')}".rstrip())
+    etat["riders"] = dict(sorted(pil.items()))
+    # contrôle final : tout pilote affiché doit avoir un drapeau, sinon alerte visible dans le journal GitHub Actions
+    manquants = [n for n in noms if not (pil.get(cle_pilote(n)) or {}).get("flag")]
+    if manquants:
+        print(f"::warning::Pilotes sans drapeau : {', '.join(manquants)} (voir « raison » dans standings.json)")
 
 
 # ---------------------------------------------------------------------------------------------- principal
