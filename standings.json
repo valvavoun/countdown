@@ -289,7 +289,7 @@
    "flag": "us",
    "home": "",
    "source": "manuel",
-   "verifie": "2026-12-08",
+   "verifie": "2026-12-15",
    "raison": "aucune fiche officielle à ce nom (404 et absent de la liste /riders/) ; pays saisi à la main dans le robot"
   },
   "daxtonbennick": {
@@ -381,7 +381,7 @@
    "flag": "us",
    "home": "",
    "source": "manuel",
-   "verifie": "2026-12-08",
+   "verifie": "2026-12-15",
    "raison": "aucune fiche officielle à ce nom (404 et absent de la liste /riders/) ; pays saisi à la main dans le robot"
   },
   "natethrasher": {
@@ -413,6 +413,6 @@
    "verifie": "2026-12-08"
   }
  },
- "updated": "2026-12-08T14:43:28Z",
+ "updated": "2026-12-15T05:09:53Z",
  "source": "https://www.supermotocross.com/points-championship/"
 }
